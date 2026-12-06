@@ -1,3 +1,23 @@
+body {
+  background-color: #dcebd3;
+  background-image: linear-gradient(rgba(248, 250, 244, .12), rgba(248, 250, 244, .12)), url('/images/dog-background.webp');
+  background-position: center top;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.main-inner {
+  background: rgba(255, 255, 255, .91) !important;
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}
+
+.sidebar-inner, header.header {
+  background: rgba(255, 255, 255, .85) !important;
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}
+
 #desk-pet, #desk-pet-restore {
   position: fixed;
   right: 22px;
