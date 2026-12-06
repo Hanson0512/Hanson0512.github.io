@@ -1,0 +1,92 @@
+#desk-pet, #desk-pet-restore {
+  position: fixed;
+  right: 22px;
+  bottom: 82px;
+  z-index: 1100;
+}
+
+#desk-pet {
+  width: 104px;
+  height: 118px;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  pointer-events: none;
+}
+
+#desk-pet[hidden], #desk-pet-restore[hidden], .desk-pet-bubble[hidden] {
+  display: none !important;
+}
+
+.desk-pet-character, .desk-pet-collapse, #desk-pet-restore {
+  pointer-events: auto;
+  border: 0;
+  cursor: pointer;
+  color: #514039;
+}
+
+.desk-pet-character {
+  width: 92px;
+  height: 88px;
+  padding: 0;
+  background: transparent;
+  filter: drop-shadow(0 5px 5px #0002);
+  animation: desk-pet-bob 2.8s ease-in-out infinite;
+}
+
+.desk-pet-character svg { width: 100%; height: 100%; overflow: visible; }
+.desk-pet-character:hover { transform: scale(1.08); }
+.desk-pet-tail { transform-origin: 82px 57px; animation: desk-pet-tail 2s ease-in-out infinite; }
+
+.desk-pet-collapse {
+  position: absolute;
+  top: 25px;
+  right: 5px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 6px #0002;
+  line-height: 19px;
+  font-size: 16px;
+  opacity: .72;
+}
+
+.desk-pet-bubble {
+  position: absolute;
+  bottom: 105px;
+  right: 5px;
+  max-width: 220px;
+  padding: 9px 12px;
+  border: 1px solid #eed9c7;
+  border-radius: 13px;
+  background: #fffaf3;
+  color: #514039;
+  box-shadow: 0 4px 16px #0002;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: normal;
+  pointer-events: none;
+}
+
+#desk-pet-restore {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 50%;
+  background: #fffaf3;
+  box-shadow: 0 3px 12px #0003;
+  font-size: 21px;
+}
+
+@keyframes desk-pet-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes desk-pet-tail { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(12deg); } }
+
+@media (max-width: 767px) {
+  #desk-pet, #desk-pet-restore { right: 10px; bottom: 70px; }
+  #desk-pet { transform: scale(.86); transform-origin: bottom right; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desk-pet-character, .desk-pet-tail { animation: none; }
+}
